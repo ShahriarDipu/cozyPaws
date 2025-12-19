@@ -1,0 +1,74 @@
+[
+  {
+    "serviceId": 1,
+    "serviceName": "Winter Coat Fitting for Dogs",
+    "providerName": "PawCare Studio",
+    "providerEmail": "info@pawcare.com",
+    "price": 25,
+    "rating": 4.9,
+    "slotsAvailable": 4,
+    "description": "Custom coat fitting and warm outfit options to keep your dog comfortable in the cold.",
+    "image": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b",
+    "category": "Clothing"
+  },
+  {
+    "serviceId": 2,
+    "serviceName": "Winter Grooming & Paw Treatment",
+    "providerName": "CozyPets Grooming",
+    "providerEmail": "hello@cozypets.com",
+    "price": 30,
+    "rating": 4.8,
+    "slotsAvailable": 3,
+    "description": "Professional grooming with moisturizing paw balm and winter-safe shampoo.",
+    "image": "https://images.unsplash.com/photo-1517849845537-4d257902454a",
+    "category": "Grooming"
+  },
+  {
+    "serviceId": 3,
+    "serviceName": "Heated Pet Bed Setup",
+    "providerName": "WarmTails Care",
+    "providerEmail": "support@warmtails.com",
+    "price": 40,
+    "rating": 4.7,
+    "slotsAvailable": 5,
+    "description": "Installation and guidance for safe heated beds to keep pets warm during winter nights.",
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1",
+    "category": "Comfort"
+  },
+  {
+    "serviceId": 4,
+    "serviceName": "Winter Nutrition Consultation",
+    "providerName": "HealthyPaws Nutrition",
+    "providerEmail": "nutrition@healthypaws.com",
+    "price": 20,
+    "rating": 4.6,
+    "slotsAvailable": 6,
+    "description": "Personalized winter diet plans to maintain your pet’s energy and immune health.",
+    "image": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e",
+    "category": "Nutrition"
+  },
+  {
+    "serviceId": 5,
+    "serviceName": "Cold Weather Obedience Training",
+    "providerName": "Frosty Paws Academy",
+    "providerEmail": "train@frostypaws.com",
+    "price": 35,
+    "rating": 4.8,
+    "slotsAvailable": 2,
+    "description": "Indoor and outdoor winter-friendly training sessions to keep pets active and disciplined.",
+    "image": "https://images.unsplash.com/photo-1601758064226-0c3d5c65bdb4",
+    "category": "Training"
+  },
+  {
+    "serviceId": 6,
+    "serviceName": "Winter Pet Sitting & Home Visits",
+    "providerName": "SnowSafe Sitters",
+    "providerEmail": "contact@snowsafesitters.com",
+    "price": 45,
+    "rating": 4.9,
+    "slotsAvailable": 3,
+    "description": "Reliable pet sitting and home visits ensuring warmth, feeding, and care during cold days.",
+    "image": "https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993",
+    "category": "Pet Sitting"
+  }
+]
