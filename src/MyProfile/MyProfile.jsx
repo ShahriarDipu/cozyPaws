@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { motion } from "framer-motion";
 import {
   User,
@@ -10,12 +10,29 @@ import {
   Settings,
 } from "lucide-react";
 import { Footer } from "../Footer/Footer";
+import { AuthContext } from "../Context/AuthContext";
+import { Navigate, useNavigate } from "react-router";
+import Navbar from "../Navbar/Navbar";
 
 export default function MyProfile() {
+  const { user } = useContext(AuthContext);
+const navigate = useNavigate();
+if (!user) {
+  return <Navigate to="/loginRegister" replace />;
+}
+
+  const {
+    displayName,
+    email,
+    photoURL,
+    metadata,
+  } = user;
+
   return (
-    
+   <>
+   <Navbar></Navbar>
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white py-12 relative">
-      
+  
       {/* TOP GRADIENT */}
       <div className="absolute top-0 left-0 right-0 h-64 bg-gradient-to-r from-sky-500 to-blue-600" />
 
@@ -25,22 +42,31 @@ export default function MyProfile() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center pt-35 "
+          className="text-center pt-35"
         >
           <div className="relative inline-block">
-            <div className="w-32 h-32 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-4xl font-bold border-4 border-white shadow-xl">
-              U
-            </div>
+            {photoURL ? (
+              <img
+                src={photoURL}
+                alt="Profile"
+                className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl"
+              />
+            ) : (
+              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-4xl font-bold border-4 border-white shadow-xl">
+                {displayName?.charAt(0) || "U"}
+              </div>
+            )}
+
             <div className="absolute bottom-0 right-0 p-2 bg-sky-600 rounded-full">
               <Camera className="w-5 h-5 text-white" />
             </div>
           </div>
 
-          <h1 className="text-3xl font-bold  mt-4">
-            John Doe
+          <h1 className="text-3xl font-bold mt-4">
+            {displayName || "User"}
           </h1>
-          <p className=" mt-1">
-            johndoe@email.com
+          <p className="mt-1">
+            {email}
           </p>
         </motion.div>
 
@@ -57,28 +83,25 @@ export default function MyProfile() {
           </div>
 
           <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* NAME */}
+
             <InfoBox
               icon={<User className="w-5 h-5 text-sky-600" />}
               label="Name"
-              value="John Doe"
+              value={displayName || "Not provided"}
             />
 
-            {/* EMAIL */}
             <InfoBox
               icon={<Mail className="w-5 h-5 text-sky-600" />}
               label="Email"
-              value="johndoe@email.com"
+              value={email}
             />
 
-            {/* MEMBER SINCE */}
             <InfoBox
               icon={<Calendar className="w-5 h-5 text-sky-600" />}
               label="Member Since"
-              value="January 1, 2024"
+              value={new Date(metadata.creationTime).toDateString()}
             />
 
-            {/* STATUS */}
             <InfoBox
               icon={<Shield className="w-5 h-5 text-sky-600" />}
               label="Account Status"
@@ -116,9 +139,12 @@ export default function MyProfile() {
         </motion.div>
 
       </div>
-      <Footer></Footer>
+
+      <Footer />
     </div>
+    </>
   );
+  
 }
 
 /* ===== Helpers ===== */
@@ -141,6 +167,7 @@ function InfoBox({ icon, label, value, highlight }) {
       </p>
     </div>
   );
+  
 }
 
 function StatBox({ icon, title, value, bg }) {
@@ -154,7 +181,6 @@ function StatBox({ icon, title, value, bg }) {
         <p className="text-sm text-slate-500">{title}</p>
       </div>
     </div>
-
-  
   );
+  
 }
