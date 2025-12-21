@@ -13,6 +13,7 @@ import MyProfile from './MyProfile/MyProfile.jsx';
 import { LoginRegister } from './Pages/Login/LoginRegister.jsx';
 import { AuthProvider } from './Context/AuthProvider.jsx';
 import { Toaster } from 'react-hot-toast';
+import { PrivateRoute } from './PrivateRoute/PrivateRoute.jsx';
 
 const router = createBrowserRouter([
   {
@@ -31,10 +32,15 @@ const router = createBrowserRouter([
     path:"profile",
     Component:MyProfile
   },
-  {
-    path:"serviceDetails/:id",
-    Component:ServiceDetails
-  },
+ {
+  path: "/serviceDetails/:id",
+  element: (
+    <PrivateRoute>
+      <ServiceDetails></ServiceDetails>
+    </PrivateRoute>
+  ),
+}
+,
   {
     path:"/loginRegister",
     Component:LoginRegister

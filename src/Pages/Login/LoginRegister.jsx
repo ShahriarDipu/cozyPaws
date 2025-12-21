@@ -24,7 +24,7 @@ export const LoginRegister = () => {
     signInUser(email, password)
       .then(() => {
         toast.success("Login Successful!");
-        navigate("/");
+ navigate(from, { replace: true });
       })
       .catch((error) => {
         toast.error(error.message);
@@ -36,7 +36,7 @@ export const LoginRegister = () => {
     signInWithGoogle()
       .then(() => {
         toast.success("Logged in with Google!");
-        navigate(from);
+           navigate(from, { replace: true });
       })
       .catch((error) => {
         toast.error(error.message);

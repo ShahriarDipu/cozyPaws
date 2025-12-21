@@ -18,63 +18,33 @@ import { AuthContext } from "../../Context/AuthContext";
 
 export default function ServiceDetails() {
     
-    const {user,loading}=use(AuthContext)
-    const location = useLocation();
-if (loading) {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <p className="text-slate-500">Checking authentication...</p>
-    </div>
-  );
-}
-
-if (!user) {
-  return (
-    <Navigate
-      to="/loginRegister"
-      state={{ from: location.pathname }}
-      replace
-    />
-  );
-}
-
-    const {id}=useParams()
-  const [searchParams] = useSearchParams();
-  const serviceId = searchParams.get("id");
+     const { user } = use(AuthContext);
+  const { id } = useParams();
 
   const [service, setService] = useState(null);
-useEffect(() => {
-  fetch("/data.json")
-    .then((res) => res.json())
-    .then((data) => {
-      const foundService = data.find(
-        (item) => String(item.serviceId) === String(id)
-      );
-      setService(foundService);
-    })
-    .catch((err) => console.error("Failed to load service", err));
-}, [id]);
 
+  useEffect(() => {
+    fetch("/data.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const foundService = data.find(
+          (item) => String(item.serviceId) === String(id)
+        );
+        setService(foundService);
+      });
+  }, [id]);
 
   if (!service) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Loading service details...</p>
+        Loading service details...
       </div>
     );
   }
-  const handleBooking = () => {
-  if (!user) {
-    toast.error("Please login to book a service");
-    return;
-  }
 
-  toast.success("🎉 Booking successful!", {
-    position: "top-right",
-    autoClose: 3000,
-    theme: "light",
-  });
-};
+  const handleBooking = () => {
+    toast.success("🎉 Booking successful!");
+  };
 
 
   return (
