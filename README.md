@@ -13,7 +13,7 @@ To help pet owners find reliable winter pet care services while demonstrating fr
 ## 🌐 Live Website
 
 🔗 **Live URL:**
-👉 *(Add your deployed site link here)*
+👉 https://cozypaws.pages.dev
 
 ---
 
