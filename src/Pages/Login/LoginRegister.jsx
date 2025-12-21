@@ -2,6 +2,7 @@ import React, { useState, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../Context/AuthContext";
 import toast from "react-hot-toast";
+import { Eye, EyeClosed, EyeOff } from "lucide-react";
 
 export const LoginRegister = () => {
   const [loginEmail, setLoginEmail] = useState("");
@@ -55,7 +56,7 @@ export const LoginRegister = () => {
     const password = e.target.password.value;
     const photoURL = e.target.photoURL.value;
 
-    // -------- Password Validation (Required) --------
+
     if (password.length < 6) {
       return toast.error("Password must be at least 6 characters long!");
     }
@@ -66,7 +67,6 @@ export const LoginRegister = () => {
       return toast.error("Password must contain at least one lowercase letter!");
     }
 
-    // -------- Create User --------
   createUser(email, password)
   .then(() => {
     return updateUserProfile({
@@ -123,7 +123,7 @@ export const LoginRegister = () => {
           </button>
         </div>
 
-        {/* -------------------- LOGIN FORM --------------------- */}
+   
         {activeTab === "login" && (
           <form onSubmit={handleLogin}>
             <div className="mb-4">
@@ -149,7 +149,7 @@ export const LoginRegister = () => {
     onClick={() => setShowPassword(!showPassword)}
     className="absolute right-3 top-9 cursor-pointer text-sm"
   >
-    {showPassword ? "🙈" : "👁️"}
+    {showPassword ? <EyeOff></EyeOff> : <Eye></Eye>}
   </span>
 </div>
 
@@ -202,7 +202,6 @@ export const LoginRegister = () => {
           </form>
         )}
 
-        {/* ------------------ REGISTER FORM -------------------- */}
         {activeTab === "register" && (
           <form onSubmit={handleRegister}>
             <div className="mb-4">
@@ -233,11 +232,12 @@ export const LoginRegister = () => {
     type={showPassword ? "text" : "password"}
     className="w-full border rounded-md px-3 py-2 pr-10"
   />
+
   <span
     onClick={() => setShowPassword(!showPassword)}
     className="absolute right-3 top-9 cursor-pointer text-sm"
   >
-    {showPassword ? "🙈" : "👁️"}
+    {showPassword ?   <EyeClosed></EyeClosed> : <Eye></Eye>}
   </span>
    <p className="text-xs text-red-500 mt-1">
                 Must contain 6+ characters, uppercase & lowercase

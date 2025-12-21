@@ -51,7 +51,7 @@ export default function ServiceDetails() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* BACK */}
+     
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
           <Link
             to="/services"
@@ -64,13 +64,13 @@ export default function ServiceDetails() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-          {/* LEFT */}
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="lg:col-span-2 space-y-6"
           >
-            {/* IMAGE */}
+         
             <div className="relative rounded-2xl overflow-hidden shadow-xl">
               <img
                 src={service.image}
@@ -121,7 +121,7 @@ export default function ServiceDetails() {
                 </p>
               </div>
 
-              {/* FEATURES */}
+           
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t">
                 <Feature icon={Check} text="Certified Experts" />
                 <Feature icon={Shield} text="Fully Insured" />
@@ -131,7 +131,7 @@ export default function ServiceDetails() {
             </div>
           </motion.div>
 
-          {/* RIGHT – BOOKING FORM (UNCHANGED) */}
+    
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

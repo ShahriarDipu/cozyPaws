@@ -11,7 +11,7 @@ export default function Services() {
   const [services, setServices] = useState([]);
   const {user}=use(AuthContext)
 
-  // ✅ NEW STATES
+ 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
@@ -22,7 +22,7 @@ export default function Services() {
       .catch((error) => console.error("Error loading data.json", error));
   }, []);
 
-  // ✅ FILTER LOGIC
+
   const filteredServices = services.filter((service) => {
     const matchesSearch =
       service.serviceName
@@ -67,11 +67,11 @@ export default function Services() {
         </div>
       </div>
 
-      {/* FILTER BAR */}
+
       <div className="max-w-7xl mx-auto px-4 -mt-8 relative z-20">
         <div className="bg-white rounded-2xl shadow-xl p-6">
           <div className="flex flex-col md:flex-row gap-4">
-            {/* ✅ SEARCH INPUT */}
+       
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
               <input
@@ -108,14 +108,14 @@ export default function Services() {
         </div>
       </div>
 
-      {/* SERVICES GRID */}
+      
       <div className="max-w-7xl mx-auto px-4 py-12">
         <p className="text-slate-600 mb-6">
           {filteredServices.length} services found
         </p>
 
        <ServiceCards></ServiceCards>
-        {/* ✅ NO RESULTS */}
+
         {filteredServices.length === 0 && (
           <p className="text-center text-slate-500 mt-12">
             No services match your search.

@@ -6,7 +6,7 @@ export default function ForgotPassword() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // 👇 get email passed from login
+
   const [email, setEmail] = useState(location.state?.email || "");
 
   const handleReset = (e) => {

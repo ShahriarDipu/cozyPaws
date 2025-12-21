@@ -26,17 +26,17 @@ export const Home = () => {
 
        <HeroSlider/>
        <div className="text-center max-w-3xl mx-auto my-12">
-  {/* Badge */}
+ 
   <span className="inline-flex items-center gap-2 px-4 py-2 bg-sky-100 text-sky-700 rounded-full text-sm font-semibold mb-4">
     ✨ Winter Specials
   </span>
 
-  {/* Title */}
+
   <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
     Popular Winter Care Services
   </h2>
 
-  {/* Description */}
+
   <p className="text-slate-600 text-lg">
     Discover our most loved services designed to keep your pets comfortable
     and healthy during the cold months.
@@ -49,7 +49,7 @@ export const Home = () => {
 <Testimonials></Testimonials>
 
 
-      {/* FOOTER */}
+  
  <Footer></Footer>
 
     </div>

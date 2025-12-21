@@ -1,6 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Snowflake, ThermometerSnowflake, Droplets, Home, Shirt, Heart } from 'lucide-react';
+import React from "react";
+import { Snowflake, ThermometerSnowflake, Droplets, Home, Shirt, Heart } from "lucide-react";
 
 const tips = [
   {
@@ -39,10 +38,9 @@ export default function WinterTips() {
   return (
     <section className="py-20 bg-gradient-to-b from-sky-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-   
-          className="text-center mb-12"
-        >
+
+        
+        <div className="text-center mb-12 animate__animated animate__fadeIn">
           <span className="inline-flex items-center gap-2 px-4 py-2 bg-sky-100 text-sky-700 rounded-full text-sm font-medium mb-4">
             <Snowflake className="w-4 h-4" />
             Expert Advice
@@ -55,15 +53,14 @@ export default function WinterTips() {
           </p>
         </div>
 
+        {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {tips.map((tip, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-100 hover:border-sky-200"
+              className={`group p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-100 hover:border-sky-200
+                animate__animated animate__fadeInUp`}
+              style={{ animationDelay: `${index * 0.15}s` }}
             >
               <div className="w-14 h-14 bg-gradient-to-br from-sky-100 to-blue-100 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                 <tip.icon className="w-7 h-7 text-sky-600" />
@@ -74,9 +71,10 @@ export default function WinterTips() {
               <p className="text-slate-600 text-sm leading-relaxed">
                 {tip.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
+
       </div>
     </section>
   );

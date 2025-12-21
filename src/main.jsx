@@ -16,6 +16,7 @@ import { Toaster } from 'react-hot-toast';
 import { PrivateRoute } from './PrivateRoute/PrivateRoute.jsx';
 import Error from './Pages/Error.jsx';
 import ForgotPassword from './Components/ForgotPassword/ForgotPassword.jsx';
+import "animate.css";
 
 const router = createBrowserRouter([
   {

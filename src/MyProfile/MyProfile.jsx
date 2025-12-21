@@ -77,12 +77,12 @@ const currentPhoto = isEditing
       <Navbar />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white py-12 relative">
-        {/* TOP GRADIENT */}
+      
         <div className="absolute top-0 left-0 right-0 h-64 bg-gradient-to-r from-sky-500 to-blue-600" />
 
         <div className="max-w-4xl mx-auto px-4 relative z-10 mb-10">
 
-          {/* HEADER */}
+    
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -113,14 +113,14 @@ const currentPhoto = isEditing
             <p className="mt-1">{email}</p>
           </motion.div>
 
-          {/* PROFILE INFO */}
+      
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="mt-8 bg-white rounded-2xl shadow-xl"
           >
-            {/* HEADER */}
+        
             <div className="border-b px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <User className="w-5 h-5 text-sky-600" />
@@ -155,7 +155,6 @@ const currentPhoto = isEditing
               )}
             </div>
 
-            {/* CONTENT */}
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
 
               <InfoBox
@@ -213,7 +212,7 @@ const currentPhoto = isEditing
             </div>
           </motion.div>
 
-          {/* STATS */}
+  
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -248,7 +247,6 @@ const currentPhoto = isEditing
   );
 }
 
-/* ===== Helpers ===== */
 
 function InfoBox({ icon, label, value, highlight }) {
   return (

@@ -99,9 +99,9 @@ export default function Navbar() {
          
 
 
-          {/* Mobile Menu Button */}
+
          <div className="md:hidden flex items-center gap-2">
-  {/* Avatar */}
+
   <div className=" relative group">
     <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
       {user?.photoURL ? (

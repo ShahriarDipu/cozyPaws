@@ -6,7 +6,6 @@ export const PrivateRoute = ({ children }) => {
   const { user, loading } = use(AuthContext);
   const location = useLocation();
 
-  // ⏳ Wait for Firebase auth to load
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -15,7 +14,7 @@ export const PrivateRoute = ({ children }) => {
     );
   }
 
-  // 🔐 Redirect if not logged in
+
   if (!user) {
     return (
       <Navigate
@@ -26,6 +25,6 @@ export const PrivateRoute = ({ children }) => {
     );
   }
 
-  // ✅ Authorized
+
   return children;
 };

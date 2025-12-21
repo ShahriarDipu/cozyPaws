@@ -37,7 +37,7 @@ export const Footer = () => {
               </div>
             </div>
 
-            {/* Contact */}
+          
             <div>
               <h3 className="font-semibold text-lg mb-4">Contact Us</h3>
               <div className="space-y-3 text-slate-400">
