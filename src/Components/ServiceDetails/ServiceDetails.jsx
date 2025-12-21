@@ -1,5 +1,5 @@
 import React, { use, useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
 import {
@@ -18,7 +18,26 @@ import { AuthContext } from "../../Context/AuthContext";
 
 export default function ServiceDetails() {
     
-    const {user}=use(AuthContext)
+    const {user,loading}=use(AuthContext)
+    const location = useLocation();
+if (loading) {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <p className="text-slate-500">Checking authentication...</p>
+    </div>
+  );
+}
+
+if (!user) {
+  return (
+    <Navigate
+      to="/loginRegister"
+      state={{ from: location.pathname }}
+      replace
+    />
+  );
+}
+
     const {id}=useParams()
   const [searchParams] = useSearchParams();
   const serviceId = searchParams.get("id");
