@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Search, SlidersHorizontal, Sparkles, Star } from "lucide-react";
 import { Footer } from "../Footer/Footer";
 import Navbar from "../Navbar/Navbar";
 import { Link } from "react-router";
+import { AuthContext } from "../Context/AuthContext";
 
 export default function Services() {
   const [services, setServices] = useState([]);
+  const {user}=use(AuthContext)
 
   // ✅ NEW STATES
   const [searchQuery, setSearchQuery] = useState("");

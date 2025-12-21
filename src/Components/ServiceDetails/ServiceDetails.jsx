@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
+import toast from "react-hot-toast";
 import { motion } from "framer-motion";
 import {
   Star,
@@ -13,8 +14,11 @@ import {
   Award,
   Heart,
 } from "lucide-react";
+import { AuthContext } from "../../Context/AuthContext";
 
 export default function ServiceDetails() {
+    
+    const {user}=use(AuthContext)
     const {id}=useParams()
   const [searchParams] = useSearchParams();
   const serviceId = searchParams.get("id");
@@ -40,6 +44,19 @@ useEffect(() => {
       </div>
     );
   }
+  const handleBooking = () => {
+  if (!user) {
+    toast.error("Please login to book a service");
+    return;
+  }
+
+  toast.success("🎉 Booking successful!", {
+    position: "top-right",
+    autoClose: 3000,
+    theme: "light",
+  });
+};
+
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white py-12">
@@ -148,6 +165,7 @@ useEffect(() => {
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                       <input
                         type="text"
+                        value={user.displayName}
                         placeholder="Enter your name"
                         className="w-full border rounded-lg pl-10 py-2"
                       />
@@ -161,6 +179,7 @@ useEffect(() => {
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                       <input
+                          value={user.email}
                         type="email"
                         placeholder="Enter your email"
                         className="w-full border rounded-lg pl-10 py-2"
@@ -178,13 +197,14 @@ useEffect(() => {
                       <span className="text-sky-600">${service.price}</span>
                     </div>
                   </div>
+<button
+  type="button"
+  onClick={handleBooking}
+  className="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white py-3 rounded-lg font-semibold hover:from-sky-600 hover:to-blue-700 transition"
+>
+  Book Now
+</button>
 
-                  <button
-                    type="button"
-                    className="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white py-3 rounded-lg font-semibold"
-                  >
-                    Book Now
-                  </button>
 
                   <p className="text-xs text-center text-slate-500">
                     By booking, you agree to our terms and conditions

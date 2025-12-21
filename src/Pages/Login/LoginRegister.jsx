@@ -64,21 +64,22 @@ export const LoginRegister = () => {
     }
 
     // -------- Create User --------
-    createUser(email, password)
-    .then(() => {
-          console.log("User created:", result.user);
-    return updateUserProfile(name, photoURL);
+  createUser(email, password)
+  .then(() => {
+    return updateUserProfile({
+      displayName: name,
+      photoURL: photoURL,
+    });
   })
-      .then(() => {
-        toast.success("Registration Successful!");
-    
-        e.target.reset();
-      setActiveTab("login");
+  .then(() => {
+    toast.success("Registration Successful!");
+    e.target.reset();
+    setActiveTab("login");
+  })
+  .catch((error) => {
+    toast.error(error.message);
+  });
 
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      });
 
   };
 

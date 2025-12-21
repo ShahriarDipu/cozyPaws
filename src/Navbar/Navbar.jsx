@@ -60,7 +60,12 @@ export default function Navbar() {
             {user ? (
               <>
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center font-bold">
-                  {user?.displayName?.charAt(0) || "U"}
+               <img
+  src={user?.photoURL}
+  alt="User avatar"
+  className="w-full h-full object-cover rounded-full"
+/>
+
                 </div>
                 <button
                   onClick={handleLogOut}
