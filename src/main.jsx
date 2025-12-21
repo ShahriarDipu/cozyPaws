@@ -14,6 +14,8 @@ import { LoginRegister } from './Pages/Login/LoginRegister.jsx';
 import { AuthProvider } from './Context/AuthProvider.jsx';
 import { Toaster } from 'react-hot-toast';
 import { PrivateRoute } from './PrivateRoute/PrivateRoute.jsx';
+import Error from './Pages/Error.jsx';
+import ForgotPassword from './Components/ForgotPassword/ForgotPassword.jsx';
 
 const router = createBrowserRouter([
   {
@@ -28,10 +30,17 @@ const router = createBrowserRouter([
     path:"serviceDetails",
     Component:ServiceDetails
   },
-  {
-    path:"profile",
-    Component:MyProfile
-  },
+ {
+  path: "/profile",
+  element: (
+    <PrivateRoute>
+     <MyProfile></MyProfile>
+    </PrivateRoute>
+  ),
+  
+}
+
+,
  {
   path: "/serviceDetails/:id",
   element: (
@@ -44,7 +53,16 @@ const router = createBrowserRouter([
   {
     path:"/loginRegister",
     Component:LoginRegister
-  }
+  },
+  {
+  path: "/forgotpassword",
+  Component: ForgotPassword
+}
+,
+   {
+        path:"*",
+        Component:Error
+    },
 ]);
 
 createRoot(document.getElementById('root')).render(

@@ -43,9 +43,7 @@ if (loading) {
   );
 }
 
-  if (!user) {
-    return <Navigate to="/loginRegister" replace />;
-  }
+  
 
   const { displayName, email, photoURL, metadata } = user;
   const currentName = isEditing

@@ -4,7 +4,10 @@ import { AuthContext } from "../../Context/AuthContext";
 import toast from "react-hot-toast";
 
 export const LoginRegister = () => {
-  // ✅ SAFE CONTEXT ACCESS (fixes destructuring error)
+  const [loginEmail, setLoginEmail] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
+
   const auth = useContext(AuthContext) || {};
   const { signInWithGoogle, createUser, signInUser,  updateUserProfile } = auth;
 
@@ -125,19 +128,47 @@ export const LoginRegister = () => {
           <form onSubmit={handleLogin}>
             <div className="mb-4">
               <label className="block mb-1 font-medium">Email</label>
-              <input name="email" type="email" className="w-full border rounded-md px-3 py-2" />
+            <input
+  name="email"
+  type="email"
+  value={loginEmail}
+  onChange={(e) => setLoginEmail(e.target.value)}
+  className="w-full border rounded-md px-3 py-2"
+/>
+
             </div>
 
-            <div className="mb-4">
-              <label className="block mb-1 font-medium">Password</label>
-              <input name="password" type="password" className="w-full border rounded-md px-3 py-2" />
-            </div>
+         <div className="mb-4 relative">
+  <label className="block mb-1 font-medium">Password</label>
+  <input
+    name="password"
+    type={showPassword ? "text" : "password"}
+    className="w-full border rounded-md px-3 py-2 pr-10"
+  />
+  <span
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-3 top-9 cursor-pointer text-sm"
+  >
+    {showPassword ? "🙈" : "👁️"}
+  </span>
+</div>
+
 
             <button className="w-full bg-blue-600 text-white py-2 rounded-md">
               Login
             </button>
 
-            <div className="py-3 text-blue-600 cursor-pointer">Forgot Password?</div>
+       <div
+  className="py-3 text-blue-600 cursor-pointer text-sm"
+  onClick={() =>
+    navigate("/forgotpassword", {
+      state: { email: loginEmail },
+    })
+  }
+>
+  Forgot Password?
+</div>
+
 
             <div className="flex items-center my-6">
               <hr className="flex-grow" />
@@ -195,15 +226,27 @@ export const LoginRegister = () => {
     className="w-full border rounded-md px-3 py-2"
   />
 </div>
-
-
-            <div className="mb-4">
-              <label className="block mb-1 font-medium">Password</label>
-              <input name="password" type="password" className="w-full border rounded-md px-3 py-2" />
-              <p className="text-xs text-red-500 mt-1">
+<div className="mb-4 relative">
+  <label className="block mb-1 font-medium">Password</label>
+  <input
+    name="password"
+    type={showPassword ? "text" : "password"}
+    className="w-full border rounded-md px-3 py-2 pr-10"
+  />
+  <span
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-3 top-9 cursor-pointer text-sm"
+  >
+    {showPassword ? "🙈" : "👁️"}
+  </span>
+   <p className="text-xs text-red-500 mt-1">
                 Must contain 6+ characters, uppercase & lowercase
               </p>
-            </div>
+</div>
+
+
+
+           
 
             <button className="w-full bg-blue-600 text-white py-2 rounded-md">
               Register
