@@ -59,14 +59,27 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             {user ? (
               <>
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center font-bold">
-               <img
-  src={user?.photoURL}
-  alt="User avatar"
-  className="w-full h-full object-cover rounded-full"
-/>
+              <div className="relative group">
+  <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
+    {user?.photoURL ? (
+      <img
+        src={user.photoURL}
+        alt="User avatar"
+        className="w-full h-full object-cover rounded-full"
+      />
+    ) : (
+      <span className="text-sm font-bold text-white">
+        {user?.displayName?.charAt(0) || "U"}
+      </span>
+    )}
+  </div>
 
-                </div>
+  {/* Hover Tooltip */}
+  <div className="absolute top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition bg-slate-800 text-white text-xs px-3 py-1 rounded-lg shadow-lg whitespace-nowrap">
+    {user?.displayName || "User"}
+  </div>
+</div>
+
                 <button
                   onClick={handleLogOut}
                   className="px-4 py-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
@@ -79,18 +92,45 @@ export default function Navbar() {
                 to="/loginRegister"
                 className="px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 text-white hover:from-sky-600 hover:to-blue-700 transition-colors"
               >
-                Sign in
+                Sign In
               </Link>
             )}
           </div>
+         
+
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-slate-100"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X /> : <Menu />}
-          </button>
+         <div className="md:hidden flex items-center gap-2">
+  {/* Avatar */}
+  <div className=" relative group">
+    <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
+      {user?.photoURL ? (
+        <img
+          src={user.photoURL}
+          alt="User avatar"
+          className="w-full h-full object-cover rounded-full"
+        />
+      ) : (
+        <span className="text-sm font-bold text-white">
+          {user?.displayName?.charAt(0) || "U"}
+        </span>
+      )}
+    </div>
+
+    {/* Tooltip */}
+    <div className="absolute top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition bg-slate-800 text-white text-xs px-3 py-1 rounded-lg shadow-lg whitespace-nowrap">
+      {user?.displayName || "User"}
+    </div>
+  </div>
+
+  {/* Menu Button */}
+  <button
+    className="md:hidden p-2 rounded-lg hover:bg-slate-100"
+    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+  >
+    {mobileMenuOpen ? <X /> : <Menu />}
+  </button>
+</div>
         </div>
       </div>
 
