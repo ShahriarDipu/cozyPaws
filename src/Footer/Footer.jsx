@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 export const Footer = () => {
   return (
-    <div>
+    <div >
 
-      <footer className="bg-slate-900 text-white mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <footer className="bg-slate-900 text-white mt-auto ">
+        <div className="w-16/17 mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
 
             {/* Brand */}
             <div className="md:col-span-2">

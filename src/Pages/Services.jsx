@@ -9,18 +9,26 @@ import ServiceCards from "../ServiceCard/ServiceCards";
 
 export default function Services() {
   const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
   const {user}=use(AuthContext)
 
  
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  useEffect(() => {
-    fetch("/data.json")
-      .then((res) => res.json())
-      .then((data) => setServices(data))
-      .catch((error) => console.error("Error loading data.json", error));
-  }, []);
+ useEffect(() => {
+  setLoading(true);
+  fetch("/data.json")
+    .then((res) => res.json())
+    .then((data) => {
+      setServices(data);
+      setLoading(false);
+    })
+    .catch((error) => {
+      console.error("Error loading data.json", error);
+      setLoading(false);
+    });
+}, []);
 
 
   const filteredServices = services.filter((service) => {
@@ -113,8 +121,17 @@ export default function Services() {
         <p className="text-slate-600 mb-6">
           {filteredServices.length} services found
         </p>
+{loading ? (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {[...Array(6)].map((_, i) => (
+      <div key={i} className="h-64 bg-slate-200 animate-pulse rounded-xl" />
+    ))}
+  </div>
+) : (
+  <ServiceCards services={filteredServices}></ServiceCards>
+)}
 
-       <ServiceCards></ServiceCards>
+
 
         {filteredServices.length === 0 && (
           <p className="text-center text-slate-500 mt-12">

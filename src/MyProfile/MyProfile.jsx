@@ -42,7 +42,9 @@ if (loading) {
     </div>
   );
 }
-
+ if (!user) {
+    return <Navigate to="/loginRegister" replace />;
+  }
   
 
   const { displayName, email, photoURL, metadata } = user;
